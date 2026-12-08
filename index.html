@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RemoveRed — Account &amp; Data Deletion</title>
+  <meta name="description" content="How to request deletion of your RemoveRed account and data. Developer: cracknbaker. Requests are processed permanently within 7 business days.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="robots" content="index, follow">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #14171f;
+      --surface-2: #191d27;
+      --text: #eef1f7;
+      --muted: #a4adbd;
+      --red: #ff4053;
+      --red-strong: #ff5b6b;
+      --red-soft: rgba(255, 64, 83, 0.12);
+      --border: rgba(255, 255, 255, 0.09);
+      --focus: #8ab4ff;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 480px at 12% -10%, rgba(255, 64, 83, 0.18), transparent 60%),
+        radial-gradient(700px 420px at 100% 0%, rgba(96, 118, 255, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--red-strong); text-underline-offset: 3px; }
+    a:hover { color: #ff8590; }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: clamp(18px, 4vw, 42px) clamp(16px, 4vw, 32px) 56px;
+    }
+
+    /* ---------- Header ---------- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px var(--red-soft);
+    }
+
+    header { padding-top: clamp(28px, 6vw, 60px); }
+
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    h1 .accent { color: var(--red); }
+
+    .lede {
+      margin: 0;
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.12rem);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .meta li {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .meta strong { color: var(--text); font-weight: 600; }
+
+    /* ---------- Cards ---------- */
+    main { margin-top: clamp(26px, 5vw, 42px); display: grid; gap: 18px; }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 140px), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 32px);
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 14px;
+      font-size: clamp(1.15rem, 3vw, 1.35rem);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    h2 .num {
+      flex: 0 0 auto;
+      display: inline-grid;
+      place-items: center;
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      background: var(--red-soft);
+      border: 1px solid rgba(255, 64, 83, 0.35);
+      color: var(--red-strong);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 24px 0 8px;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+
+    /* ---------- Steps ---------- */
+    ol.steps {
+      counter-reset: step;
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+    ol.steps > li {
+      counter-increment: step;
+      position: relative;
+      padding: 2px 0 2px 46px;
+    }
+    ol.steps > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 0;
+      display: grid;
+      place-items: center;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--red-strong);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    ol.steps strong { color: var(--text); }
+
+    .subject {
+      display: inline-block;
+      margin: 2px 0;
+      padding: 3px 8px;
+      border: 1px dashed rgba(255, 64, 83, 0.45);
+      border-radius: 6px;
+      background: var(--red-soft);
+      color: #ffd2d7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      overflow-wrap: anywhere;
+    }
+
+    /* ---------- CTAs ---------- */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-weight: 650;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(255, 64, 83, 0.28);
+    }
+    .btn-primary:hover { background: var(--red-strong); color: #fff; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { background: var(--surface-2); border-color: rgba(255, 255, 255, 0.2); }
+    .btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    .copy-note {
+      min-height: 1.2em;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* ---------- Lists ---------- */
+    ul.checks {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+    ul.checks li {
+      position: relative;
+      padding-left: 30px;
+    }
+    ul.checks li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.42em;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      border: 1px solid rgba(255, 64, 83, 0.4);
+    }
+    ul.checks li::after {
+      content: "";
+      position: absolute;
+      left: 4px; top: 0.62em;
+      width: 8px; height: 4px;
+      border-left: 2px solid var(--red-strong);
+      border-bottom: 2px solid var(--red-strong);
+      transform: rotate(-45deg);
+    }
+    ul.checks li.keep::before { background: rgba(120, 200, 160, 0.10); border-color: rgba(120, 200, 160, 0.45); }
+    ul.checks li.keep::after { border-color: #7fd7b0; }
+
+    .callout {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--red);
+      border-radius: 0 10px 10px 0;
+      background: rgba(255, 64, 83, 0.07);
+      color: #f3d6da;
+      font-size: 0.95rem;
+    }
+    .callout strong { color: #fff; }
+
+    /* ---------- Table ---------- */
+    .kv {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+    .kv th, .kv td {
+      text-align: left;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .kv th {
+      width: 38%;
+      padding-right: 16px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .kv tr:last-child th, .kv tr:last-child td { border-bottom: 0; }
+
+    footer {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 520px) {
+      .kv th { width: 42%; }
+      .actions .btn { flex: 1 1 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .card { box-shadow: none; border-color: #ccc; background: #fff; break-inside: avoid; }
+      .badge, .meta li { background: #f4f4f4; color: #333; }
+      .muted, .kv th, footer { color: #444; }
+      .btn { display: none; }
+      a { color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge"><span class="dot" aria-hidden="true"></span>Google Play · Account &amp; Data Deletion</span>
+      <h1>Remove<span class="accent">Red</span><br>Account &amp; Data Deletion</h1>
+      <p class="lede">
+        This page explains how RemoveRed users can request the permanent deletion of their account
+        and the data associated with it. The process is available to every user, free of charge.
+      </p>
+      <ul class="meta">
+        <li><span>App</span><strong>RemoveRed</strong></li>
+        <li><span>Developer</span><strong>cracknbaker</strong></li>
+        <li><span>Last updated</span><strong>December 8, 2026</strong></li>
+      </ul>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="request">
+        <h2 id="request"><span class="num" aria-hidden="true">1</span>How to request account deletion</h2>
+        <p class="muted">Follow the steps below. You do not need to reinstall the app or be logged in to submit a request.</p>
+
+        <ol class="steps">
+          <li>
+            <strong>Send an email</strong> from any address to
+            <a href="mailto:emre.yilmaz2004@gmail.com">emre.yilmaz2004@gmail.com</a>.
+          </li>
+          <li>
+            <strong>Use this exact subject line:</strong><br>
+            <span class="subject">RemoveRed Account Deletion Request</span>
+          </li>
+          <li>
+            <strong>Include your in-game username(s)</strong> in the message so we can locate your
+            account. If you use more than one username, list every one of them. Please do
+            <em>not</em> send your password.
+          </li>
+          <li>
+            <strong>We process your request permanently within 7 business days at the latest.</strong>
+            You will receive a confirmation email once your account and data have been deleted.
+          </li>
+        </ol>
+
+        <div class="callout">
+          <strong>Tip:</strong> Sending the email with the exact subject line and your in-game
+          username(s) helps us verify and complete your request without delays.
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:emre.yilmaz2004@gmail.com?subject=RemoveRed%20Account%20Deletion%20Request">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email deletion request
+          </a>
+          <button class="btn btn-ghost" type="button" id="copyEmail" data-email="emre.yilmaz2004@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy email address
+          </button>
+        </div>
+        <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="deleted">
+        <h2 id="deleted"><span class="num" aria-hidden="true">2</span>Data that is deleted</h2>
+        <p>When your request is completed, the following data is permanently deleted from our systems:</p>
+        <ul class="checks">
+          <li><strong>Account information</strong> — your username and your password hash (passwords are stored only as one-way hashes, never as plain text).</li>
+          <li><strong>Community profile</strong> — your profile details and activity linked to your account, such as your display name, avatar, bio and community statistics.</li>
+          <li><strong>Uploaded community content</strong> — every community level or section you uploaded, together with its metadata, is removed from the game and the community catalogue.</li>
+        </ul>
+        <p class="muted" style="margin-top:16px;">
+          Deletion is permanent. Deleted accounts and content cannot be restored.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="retained">
+        <h2 id="retained"><span class="num" aria-hidden="true">3</span>Data that is retained</h2>
+        <p>
+          After the deletion process is complete, <strong>no personal account data is kept</strong>.
+          We do not retain your username, password hash, community profile or uploaded content for
+          any purpose.
+        </p>
+        <ul class="checks">
+          <li class="keep">
+            <strong>Anonymized crash and analytics logs</strong> may be kept for technical stability
+            only, for a maximum of <strong>30 days</strong>. These records contain no account
+            identifiers and cannot be linked back to you or to your account.
+          </li>
+        </ul>
+        <p class="muted" style="margin-top:16px;">
+          No personal data is retained for marketing, advertising or profiling purposes.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="details">
+        <h2 id="details"><span class="num" aria-hidden="true">4</span>Request details</h2>
+        <table class="kv">
+          <tr>
+            <th scope="row">App name</th>
+            <td>RemoveRed</td>
+          </tr>
+          <tr>
+            <th scope="row">Developer</th>
+            <td>cracknbaker</td>
+          </tr>
+          <tr>
+            <th scope="row">Platform</th>
+            <td>Google Play (Android)</td>
+          </tr>
+          <tr>
+            <th scope="row">Deletion request email</th>
+            <td><a href="mailto:emre.yilmaz2004@gmail.com">emre.yilmaz2004@gmail.com</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Required subject</th>
+            <td><span class="subject">RemoveRed Account Deletion Request</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Processing time</th>
+            <td>7 business days at the latest</td>
+          </tr>
+          <tr>
+            <th scope="row">Cost</th>
+            <td>Free of charge</td>
+          </tr>
+        </table>
+      </section>
+
+      <section class="card" aria-labelledby="contact">
+        <h2 id="contact"><span class="num" aria-hidden="true">5</span>Contact</h2>
+        <p>
+          For any question about this page, your account or a deletion request that is already in
+          progress, contact the developer at
+          <a href="mailto:emre.yilmaz2004@gmail.com">emre.yilmaz2004@gmail.com</a>.
+        </p>
+        <p class="muted">
+          RemoveRed is developed by cracknbaker. This page applies to the RemoveRed app distributed
+          on Google Play.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 cracknbaker. All rights reserved.</span>
+      <span>RemoveRed — Account &amp; Data Deletion</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("copyEmail");
+      var note = document.getElementById("copyNote");
+      if (!btn || !note) return;
+
+      function show(message) {
+        note.textContent = message;
+        window.clearTimeout(show.timer);
+        show.timer = window.setTimeout(function () {
+          note.textContent = "";
+        }, 4000);
+      }
+
+      btn.addEventListener("click", function () {
+        var email = btn.getAttribute("data-email");
+        var done = function () { show("Email address copied: " + email); };
+        var fallback = function () { show("Copy failed — please select the address manually."); };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(email).then(done, fallback);
+          return;
+        }
+
+        var input = document.createElement("textarea");
+        input.value = email;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        try {
+          document.execCommand("copy") ? done() : fallback();
+        } catch (error) {
+          fallback();
+        }
+        document.body.removeChild(input);
+      });
+    })();
+  </script>
+</body>
+</html>
